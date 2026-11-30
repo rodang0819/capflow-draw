@@ -14,4 +14,4 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Rule-validated, transparently tagged post-draw operator adjustments (`adjustResult`, `validateAllocation`).
 - Collision-aware Unicode grapheme privacy masking (`maskNames`, `maskName`, `maskNameLevels`, `splitGraphemes`) via `Intl.Segmenter`.
 - Zero-dependency CLI (`capflow-draw preflight | draw | verify | mask`).
-- Complete TypeScript declarations (`types/index.d.ts`), automated tests (`node:test`), runnable examples, and GitHub Actions CI.
+- Complete TypeScript declarations (`types/index.d.ts`), automated tests (`node:test`), runnable examples, and GitHub Actions CI across Node 20, 22, and 24.

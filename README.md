@@ -1,6 +1,6 @@
 # capflow-draw
 
-Zero-dependency, cryptographically verifiable, deadlock-free constrained draw engine for JavaScript (Node.js ≥ 18 and browsers).
+Zero-dependency, cryptographically verifiable, deadlock-free constrained draw engine for JavaScript (Node.js ≥ 20 and browsers).
 
 Originated from the Rodang0819 community group-buying platform, `capflow-draw` solves a recurring allocation and fairness problem faced by group-buy organizers, merchandise/blind-box split hosts, event organizers, and community raffle tools: **how to allocate limited multi-item inventory under per-person total caps, per-item caps, eligibility lists, and ticket weights without deadlocking mid-draw—while producing a self-contained, SHA-256 verifiable receipt.**
 
@@ -50,7 +50,7 @@ npm install capflow-draw
 ```
 
 Requirements:
-- Node.js `>= 18.0.0` (or any modern browser with ES modules; zero runtime dependencies).
+- Node.js `>= 20.0.0` (or any modern browser with ES modules; zero runtime dependencies).
 
 ## Quick Start
 
