@@ -1,0 +1,61 @@
+{
+  "name": "capflow-draw",
+  "version": "0.1.0",
+  "description": "Zero-dependency, cryptographically verifiable, deadlock-free constrained draw engine using max-flow feasibility, minimum-cut diagnostics, deterministic replay, and collision-aware Unicode name masking.",
+  "type": "module",
+  "main": "./src/index.js",
+  "types": "./types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./types/index.d.ts",
+      "import": "./src/index.js"
+    },
+    "./mask": {
+      "types": "./types/index.d.ts",
+      "import": "./src/mask.js"
+    }
+  },
+  "bin": {
+    "capflow-draw": "./bin/capflow-draw.js"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "types/",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md",
+    "SECURITY.md"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "verify:examples": "node examples/group-buy-allocation.mjs && node examples/infeasible-mincut.mjs && node examples/operator-adjustment.mjs"
+  },
+  "keywords": [
+    "lottery",
+    "raffle",
+    "fair-allocation",
+    "max-flow",
+    "edmonds-karp",
+    "deterministic",
+    "verifiable",
+    "sha256",
+    "group-buy",
+    "prng",
+    "privacy-masking",
+    "zero-dependency"
+  ],
+  "author": "rodang0819",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/rodang0819/capflow-draw.git"
+  },
+  "bugs": {
+    "url": "https://github.com/rodang0819/capflow-draw/issues"
+  },
+  "homepage": "https://github.com/rodang0819/capflow-draw#readme"
+}

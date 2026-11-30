@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Test (Node ${{ matrix.node }})
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: [18, 20, 22]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - name: Run test suite
+        run: npm test
+      - name: Run examples
+        run: npm run verify:examples
+      - name: Verify standalone package tarball install
+        run: |
+          TARBALL=$(npm pack --silent)
+          TMPDIR=$(mktemp -d)
+          cd "$TMPDIR"
+          npm init -y --silent >/dev/null
+          npm install "$GITHUB_WORKSPACE/$TARBALL" --silent
+          node --input-type=module -e '
+            import assert from "node:assert/strict";
+            import { draw, preflight, verify, maskNames } from "capflow-draw";
+            const input = {
+              items: [{ id: "A", name: "Item A", qty: 1 }, { id: "B", name: "Item B", qty: 1 }],
+              participants: [{ name: "Alice", itemIds: ["A", "B"] }, { name: "Bob", itemIds: ["A"] }],
+              options: { algorithm: "cap-flow-v1", maxWins: 1, maxWinsPerItem: 1 }
+            };
+            assert.equal(preflight(input).feasible, true);
+            const r = await draw(input, { seed: "ci-pack-seed" });
+            assert.equal((await verify(r)).ok, true);
+            assert.deepEqual(maskNames(["Alice", "Alex"]), ["Al***e", "Al***x"]);
+          '
